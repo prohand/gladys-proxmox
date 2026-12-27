@@ -15,6 +15,7 @@
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
+import { dateFormatter } from './dateFormatter.js';
 
 const logger = createLogger({ name: 'format' });
 
@@ -67,7 +68,7 @@ export function resolveTimezone(timezone) {
     return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   }
   try {
-    new Intl.DateTimeFormat('en-GB', { timeZone: candidate }).format(new Date());
+    dateFormatter('en-GB', { timeZone: candidate }).format(new Date());
     return candidate;
   } catch {
     if (!warnedTimezones.has(candidate)) {
@@ -96,7 +97,7 @@ export function formatTimestamp(epochSeconds, timezone, dateFormat = DEFAULT_DAT
   if (!Number.isFinite(epochSeconds)) {
     return '—';
   }
-  const parts = new Intl.DateTimeFormat('en-US', {
+  const parts = dateFormatter('en-US', {
     timeZone: timezone,
     year: 'numeric',
     month: '2-digit',
